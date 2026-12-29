@@ -26,7 +26,7 @@
 .sl-sessions { font-size: 12px; color: var(--fg-muted); margin-top: 6px; }
 
 .sl-prs { display: flex; flex-direction: column; }
-.sl-pr { display: grid; grid-template-columns: 110px 1fr minmax(0, 200px) 100px; align-items: center; gap: 10px; font-size: 13px; padding: 3px 4px; border-radius: 5px; }
+.sl-pr { display: grid; grid-template-columns: 150px 1fr minmax(0, 200px) 100px; align-items: center; gap: 10px; font-size: 13px; padding: 3px 4px; border-radius: 5px; }
 .sl-prs .sl-pr { grid-template-columns: 1fr minmax(0, 200px) 100px; }
 .sl-pr:hover { background: var(--surface-2); }
 .sl-pr-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

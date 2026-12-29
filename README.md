@@ -1,11 +1,22 @@
 # Shipped Log
 
-An [Agent Wrangler](https://github.com/PortSwigger/agent-wrangler) extension that adds a **Shipped** tab to the board:
+An [Agent Wrangler](https://github.com/PortSwigger/agent-wrangler) extension that adds a **Shipped** tab to the board.
 
-- **Standup**: yesterday and today, project by project (a project is a board task). It shows what merged, what opened, what's still open, which sessions worked on it and for how long, and, if [Usage Limit Manager](https://github.com/char-mac12/usage-limit-manager) is installed, how much of your 5-hour limit each project used. **Copy standup** puts it on the clipboard as Markdown. Each morning a notification says "Your standup is ready" and has a Copy button.
-- **Shipped**: every merged PR, day by day, for the last 7 or 30 days, filterable by project, with lines changed and the session that opened it. With one project picked, **Copy release notes** copies that range's PRs grouped into Features, Fixes, Docs and so on.
+## What this does
 
-The standup is built only from data. Nothing is sent to a model.
+When several agents work in parallel, it's hard to say what actually got done yesterday. Shipped Log answers that from the record. It reads which pull requests each session opened, and when each session was working, from Claude Code's own transcripts. Then it lists every PR in those repos with the GitHub CLI. From that it builds:
+
+- **A daily standup**, project by project (a project is a board task): what merged, what opened, what's still open, which sessions worked on it and for how long, and, if [Usage Limit Manager](https://github.com/char-mac12/usage-limit-manager) is installed, how much of your 5-hour limit the project used. **Copy standup** puts it on the clipboard as Markdown. Each morning a notification says "Your standup is ready" and has a Copy button.
+
+![The standup: per project, what merged, what opened, what's still open, sessions and limit used](docs/standup.png)
+
+- **A log of everything merged**, day by day, for the last 7 or 30 days, filterable by project, with lines changed and the session that opened each PR. Pick a project and **Copy release notes** copies that range's PRs grouped into Features, Fixes, Docs and so on.
+
+![Merged PRs day by day, with a filter per project](docs/log.png)
+
+*Screenshots use made-up projects and PRs.*
+
+The standup is built only from data. Nothing is sent to a model, so it uses none of your Claude limit.
 
 ## Where the data comes from
 
