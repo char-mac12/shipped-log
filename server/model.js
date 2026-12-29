@@ -193,7 +193,7 @@ export function standupMarkdown(s, { max = 8 } = {}) {
 export function groupOf(title) {
   const t = String(title).trim();
   const cc = /^(\w+)(\([^)]*\))?!?:/.exec(t);
-  const kind = cc ? cc[1].toLowerCase() : /^(add|implement|introduce|support|create|new)\b/i.test(t) ? 'feat' : /^(fix|repair|correct|resolve)\b/i.test(t) ? 'fix' : /^(docs?|readme|document)\b/i.test(t) ? 'docs' : 'other';
+  const kind = cc ? cc[1].toLowerCase() : /^(add|implement|introduce|support|create|new|build|make)\b/i.test(t) ? 'feat' : /^(fix|repair|correct|resolve)\b/i.test(t) ? 'fix' : /^(docs?|readme|document)\b/i.test(t) ? 'docs' : 'other';
   return { feat: 'Features', fix: 'Fixes', docs: 'Docs', perf: 'Performance', refactor: 'Internal', chore: 'Internal', test: 'Internal', ci: 'Internal', build: 'Internal', style: 'Internal' }[kind] || 'Other changes';
 }
 

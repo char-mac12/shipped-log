@@ -78,6 +78,8 @@ test('groupOf reads conventional prefixes and common verbs', () => {
   assert.equal(groupOf('Fix the bug'), 'Fixes');
   assert.equal(groupOf('Add an MIT licence'), 'Features');
   assert.equal(groupOf('chore: deps'), 'Internal');
+  assert.equal(groupOf('Build the MVP: game'), 'Features');
+  assert.equal(groupOf('build: bump node'), 'Internal');
   assert.equal(groupOf('Turning grille and Jefferson wheel'), 'Other changes');
 });
 
