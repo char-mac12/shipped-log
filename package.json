@@ -1,0 +1,26 @@
+{
+  "name": "shipped-log",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A Shipped tab for Agent Wrangler: a daily standup per project, and every PR your repos merged, day by day, with release notes.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node --test 'server/*.test.js' 'public/*.test.js'"
+  },
+  "wranglerExtension": {
+    "id": "shipped-log",
+    "label": "Shipped Log",
+    "description": "A Shipped tab: a daily standup per project, and every PR your repos merged, day by day, with release notes.",
+    "author": "char-mac12",
+    "requires": [
+      "board:rebuild"
+    ],
+    "engines": {
+      "wranglerApi": "^2.0.0"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
